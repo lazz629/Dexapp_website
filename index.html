@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dexapp — Одно приложение для всех ваших повседневных задач</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="curtain-locked theme-dark">
+
+    <!-- Закрепленное верхнее капсульное меню с зеркальным эффектом -->
+    <header class="navbar-wrap" id="navbarWrap">
+        <div class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="#hero" class="nav-logo" data-target="hero">Dexapp</a>
+
+                <div class="nav-right">
+                    <!-- Десктопные ссылки -->
+                    <nav class="nav-links" id="navLinks">
+                        <a href="#about" data-target="about" data-i18n="nav_about">О приложении</a>
+                        <a href="#download" data-target="download" data-i18n="nav_download">Скачать</a>
+                        <a href="#support" data-target="support" data-i18n="nav_support">Поддержка</a>
+                    </nav>
+
+                    <!-- Переключатель темы -->
+                    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Сменить тему">
+                        <span class="theme-icon" id="themeIcon">☀</span>
+                    </button>
+
+                    <!-- Переключатель языка RU | EN слева от бургера -->
+                    <div class="mobile-controls">
+                        <div class="lang-segmented" role="group" aria-label="Language selector">
+                            <button class="lang-option active" id="langRuBtn" type="button" data-lang="ru">RU</button>
+                            <button class="lang-option" id="langEnBtn" type="button" data-lang="en">EN</button>
+                        </div>
+                        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Выпадающее мобильное меню -->
+            <div class="mobile-drawer" id="mobileDrawer">
+                <a href="#about" data-target="about" data-i18n="nav_about">О приложении</a>
+                <a href="#download" data-target="download" data-i18n="nav_download">Скачать</a>
+                <a href="#support" data-target="support" data-i18n="nav_support">Поддержка</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- СЦЕНА 1: Главный экран (Кулисы с большими светящимися иконками) -->
+    <section class="hero-curtain" id="hero">
+        <div class="hero-ambient-glow"></div>
+
+        <div class="hero-stage-box">
+            <!-- Иконки-кулисы вокруг центра -->
+            <div class="curtain-icon icon-gym" data-x="-1" data-y="-0.85">
+                <img src="assets/gym.png" alt="Sport" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-icon')">
+            </div>
+            <div class="curtain-icon icon-water" data-x="1" data-y="-0.85">
+                <img src="assets/water.png" alt="Water" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-icon')">
+            </div>
+            <div class="curtain-icon icon-run" data-x="-1" data-y="0.85">
+                <img src="assets/run.png" alt="Run" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-icon')">
+            </div>
+            <div class="curtain-icon icon-sleep" data-x="1" data-y="0.85">
+                <img src="assets/sleep.png" alt="Sleep" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-icon')">
+            </div>
+
+            <!-- Центральный заголовок и описание -->
+            <div class="hero-center" id="heroCenter">
+                <h1 class="hero-title hero-enter" data-i18n="hero_title">Одно приложение для всех ваших повседневных задач</h1>
+                <p class="hero-subtitle hero-enter delay-1" data-i18n="hero_subtitle">
+                    Тренировки, водный баланс и режим сна в единой системе дисциплины с <span class="brand-highlight">Dexapp</span>
+                </p>
+                <p class="scroll-hint hero-enter delay-2" data-i18n="scroll_hint">Листайте вниз</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВНОЙ САЙТ -->
+    <main class="site-wrapper" id="siteWrapper">
+
+        <!-- Группа блоков: О приложении -->
+        <div class="features-wrapper" id="about">
+
+            <!-- Блок 1: Спорт -->
+            <section class="feature-section">
+                <div class="container feature-grid">
+                    <div class="feature-text">
+                        <span class="feature-badge reveal-text" data-i18n="sport_badge">Спорт и тренировки</span>
+                        <h2 class="section-title reveal-text delay-1" data-i18n="sport_title">Следите за спортом</h2>
+                        <p class="feature-description reveal-text delay-2" data-i18n="sport_desc">
+                            Добавляйте упражнения, которые должны сегодня делать, пишите свое расписание на неделю и не пропускайте тренировки!
+                        </p>
+                    </div>
+
+                    <div class="phones-pair reveal-text delay-2">
+                        <div class="phone-mockup phone-back">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_week_plan">План недели</span>
+                            </div>
+                        </div>
+                        <div class="phone-mockup phone-front">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_today_workout">Тренировка дня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок 2: Вода -->
+            <section class="feature-section">
+                <div class="container feature-grid reverse-layout">
+                    <div class="phones-pair reveal-text delay-2">
+                        <div class="phone-mockup phone-back">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_water_chart">График воды</span>
+                            </div>
+                        </div>
+                        <div class="phone-mockup phone-front">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_water_goal">Норма дня</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-text">
+                        <span class="feature-badge reveal-text" data-i18n="water_badge">Водный баланс</span>
+                        <h2 class="section-title reveal-text delay-1" data-i18n="water_title">Контроль водного баланса каждый день</h2>
+                        <p class="feature-description reveal-text delay-2" data-i18n="water_desc">
+                            Посчитайте свою дневную норму воды и смотрите сколько вам нужно еще выпить! Доступен график воды и быстрые функции!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок 3: Сон -->
+            <section class="feature-section">
+                <div class="container feature-grid">
+                    <div class="feature-text">
+                        <span class="feature-badge reveal-text" data-i18n="sleep_badge">Восстановление</span>
+                        <h2 class="section-title reveal-text delay-1" data-i18n="sleep_title">Правильный сон — успех!</h2>
+                        <p class="feature-description reveal-text delay-2" data-i18n="sleep_desc">
+                            Записывайте каждый день сколько вы поспали и следите за своим недельным дефицитом!
+                        </p>
+                    </div>
+
+                    <div class="phones-pair reveal-text delay-2">
+                        <div class="phone-mockup phone-back">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_sleep_report">Недельный отчёт</span>
+                            </div>
+                        </div>
+                        <div class="phone-mockup phone-front">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-glare"></div>
+                                <span class="phone-label" data-i18n="phone_sleep_tracker">Трекер сна</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Блок: Где скачать -->
+        <section class="section-download" id="download">
+            <div class="container left-aligned-block">
+                <h2 class="section-title download-heading reveal-text" data-i18n="download_heading">
+                    Начните пользоваться приложением и заметите изменения уже через 7 дней!
+                </h2>
+
+                <div class="platform-tabs reveal-text delay-1" role="tablist">
+                    <button class="tab-btn active" data-platform="android" data-i18n="tab_android">Андроид</button>
+                    <button class="tab-btn" data-platform="ios" data-i18n="tab_ios">iOS</button>
+                    <button class="tab-btn" data-platform="windows" data-i18n="tab_windows">Windows</button>
+                    <button class="tab-btn" data-platform="macos" data-i18n="tab_macos">MacOS</button>
+                </div>
+
+                <div class="download-card reveal-text delay-2">
+                    <div class="platform-badge" id="platformBadge">Android</div>
+                    <p class="status-text" data-i18n="download_unavailable">Приложение пока недоступно</p>
+                    <a href="https://lazz629.github.io/Inpusel/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="download_btn">
+                        Перейти на сайт
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок: Поддержка -->
+        <section class="section-support" id="support">
+            <div class="container left-aligned-block">
+                <h2 class="section-title support-heading reveal-text" data-i18n="support_heading">
+                    Нашли ошибку или у вас есть вопрос? Напишите нам!
+                </h2>
+
+                <form class="support-form reveal-text delay-1" id="supportForm">
+                    <div class="form-group">
+                        <textarea id="problemInput" rows="5" placeholder="Опишите вашу проблему..." data-i18n-placeholder="support_placeholder" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-full" data-i18n="support_submit">Отправить</button>
+                    <p class="form-feedback" id="formFeedback"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-left">Dexapp</div>
+                <div class="footer-center">2026</div>
+                <div class="footer-right">Syas.Production</div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
