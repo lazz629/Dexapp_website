@@ -19,8 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let touchStartY = 0;
     let currentLang = 'ru';
     let isLightTheme = false;
+    let currentPlatform = 'web';
 
-    // Переключение светлой и темной темы
+    // Переключение светлой и тёмной темы
     function applyTheme(light) {
         isLightTheme = light;
         body.classList.toggle('theme-light', light);
@@ -35,70 +36,126 @@ document.addEventListener('DOMContentLoaded', () => {
     // Словари локализации RU / EN
     const translations = {
         ru: {
-            page_title: 'Dexapp — Одно приложение для всех ваших повседневных задач',
+            page_title: 'Dexapp 2.0 — Операционная система дисциплины',
             nav_about: 'О приложении',
-            nav_download: 'Скачать',
+            nav_download: 'Открыть',
             nav_support: 'Поддержка',
-            hero_title: 'Одно приложение для всех ваших повседневных задач',
-            hero_subtitle: 'Тренировки, водный баланс и режим сна в единой системе дисциплины с <span class="brand-highlight">Dexapp</span>',
+            hero_badge: 'DEXAPP 2.0 · PWA',
+            hero_title: 'Операционная система дисциплины с результатом за 7 дней',
+            hero_subtitle: 'Календарь и хронометраж, зал, вода, сон и тело, финансы, аналитика корреляций и <span class="brand-highlight">DEX AI</span> в одном приложении.',
+            hero_cta: 'Открыть Dexapp',
             scroll_hint: 'Листайте вниз',
-            sport_badge: 'Спорт и тренировки',
-            sport_title: 'Следите за спортом',
-            sport_desc: 'Добавляйте упражнения, которые должны сегодня делать, пишите свое расписание на неделю и не пропускайте тренировки!',
-            phone_week_plan: 'План недели',
-            phone_today_workout: 'Тренировка дня',
-            water_badge: 'Водный баланс',
-            water_title: 'Контроль водного баланса каждый день',
-            water_desc: 'Посчитайте свою дневную норму воды и смотрите сколько вам нужно еще выпить! Доступен график воды и быстрые функции!',
-            phone_water_chart: 'График воды',
-            phone_water_goal: 'Норма дня',
-            sleep_badge: 'Восстановление',
-            sleep_title: 'Правильный сон — успех!',
-            sleep_desc: 'Записывайте каждый день сколько вы поспали и следите за своим недельным дефицитом!',
-            phone_sleep_report: 'Недельный отчёт',
-            phone_sleep_tracker: 'Трекер сна',
-            download_heading: 'Начните пользоваться приложением и заметите изменения уже через 7 дней!',
+
+            cal_badge: 'Календарь и фокус',
+            cal_title: 'Таймлайн дня, хронометраж и план vs факт',
+            cal_desc: 'Планируйте блоки и задачи дня, запускайте таймер фокуса для работы, обучения, спорта или личных дел и смотрите отчёт «Куда ушла неделя» с разбором план vs факт.',
+            cal_item_1: 'Блоки расписания со временем начала и длительностью в минутах',
+            cal_item_2: 'Хронометраж с категориями и журналом сессий фокуса',
+            cal_item_3: 'Недельный график часов и сверка плана с фактом',
+            phone_cal_report: 'Куда ушла неделя · План vs Факт',
+            phone_cal_timer: 'Таймлайн и фокус-сессии',
+
+            gym_badge: 'Здоровье · Зал и тело',
+            gym_title: 'Сплиты, рекорды PR, таймер отдыха и замеры тела',
+            gym_desc: 'Ведите активную тренировку с подходами, повторами, весом, RPE (1–10) и заметками по технике. Используйте шаблоны сплитов, таймер отдыха (60s / 90s), график тоннажа, рекорды PR и трекер замеров тела.',
+            gym_item_1: 'Streak тренировок, недельный тоннаж и минуты в зале',
+            gym_item_2: 'Библиотека упражнений, шаблоны сплитов и график прогресса',
+            gym_item_3: 'Замеры (вес, грудь, талия, бёдра) и этапы «До / Промежуточный / После»',
+            phone_health_split: 'PPL / Full Body / Upper-Lower',
+            phone_health_gym: 'Тренировка · PR · RPE',
+
+            ws_badge: 'Водный баланс и сон',
+            ws_title: 'Расчёт нормы воды, долг сна и калькулятор циклов',
+            ws_desc: 'Рассчитывайте норму воды по весу, активности и климату, добавляйте объём кнопками +100 / +250 / +500 мл, а в блоке сна отслеживайте средний сон, долг сна, регулярность, качество (1–5), глубокую фазу и факторы.',
+            ws_item_1: 'Вода: прогресс дня, график за 7 дней и журнал записей',
+            ws_item_2: 'Сон: расчёт нормы по возрасту, активности и стрессу + подбор отбоя',
+            ws_item_3: 'Учёт времени отбоя и подъёма, фаз и факторов влияния',
+            phone_sleep_metrics: 'Долг сна и фазы',
+            phone_water_quick: '+100 / +250 / +500 мл',
+
+            fin_ai_badge: 'Финансы, аналитика и DEX AI',
+            fin_ai_title: 'Бюджет, корреляции привычек, ретроспектива и ИИ-коуч',
+            fin_ai_desc: 'Контролируйте баланс месяца (Доход − Расход), кольцо бюджета, счета, переводы, цели-копилки и регулярные платежи. Смотрите связи «Сон ↔ Спорт ↔ Траты», ретроспективу недели, «Личный год в цифрах» и общайтесь с DEX AI.',
+            fin_ai_1: 'Мультивалютность (RUB / USD / EUR), фильтры операций и поиск',
+            fin_ai_2: 'Аналитика за день, неделю и месяц + автовопросы ретроспективы',
+            fin_ai_3: 'Чат DEX AI и мягкие подсказки без спама + светлая/тёмная тема',
+            phone_analytics_corr: 'Корреляции и DEX AI',
+            phone_fin_overview: 'Баланс, счета и цели',
+
+            download_heading: 'Начните пользоваться Dexapp 2.0 и заметьте изменения уже через 7 дней!',
+            tab_web: 'Веб / PWA',
             tab_android: 'Андроид',
             tab_ios: 'iOS',
             tab_windows: 'Windows',
             tab_macos: 'MacOS',
-            download_unavailable: 'Приложение пока недоступно',
-            download_btn: 'Перейти на сайт',
+            download_web_ready: 'Приложение доступно по ссылке на GitHub Pages — откройте в браузере или установите на экран устройства.',
+            download_mobile_pwa: 'Можно открыть веб-версию Dexapp на смартфоне и добавить на главный экран как PWA.',
+            download_desktop_pwa: 'Откройте веб-приложение Dexapp в браузере на компьютере для быстрого доступа.',
+            download_btn: 'Перейти в Dexapp',
+
             support_heading: 'Нашли ошибку или у вас есть вопрос? Напишите нам!',
             support_placeholder: 'Опишите вашу проблему...',
             support_submit: 'Отправить',
             support_sent: 'Спасибо! Ваше сообщение отправлено команде поддержки.'
         },
         en: {
-            page_title: 'Dexapp — One app for all your daily tasks',
+            page_title: 'Dexapp 2.0 — Personal Discipline OS',
             nav_about: 'About',
-            nav_download: 'Download',
+            nav_download: 'Open',
             nav_support: 'Support',
-            hero_title: 'One app for all your daily tasks',
-            hero_subtitle: 'Workouts, hydration, and sleep schedule in one discipline system with <span class="brand-highlight">Dexapp</span>',
+            hero_badge: 'DEXAPP 2.0 · PWA',
+            hero_title: 'Your personal discipline OS with results in 7 days',
+            hero_subtitle: 'Calendar and focus timer, gym, water, sleep and body, finances, correlation analytics, and <span class="brand-highlight">DEX AI</span> in one place.',
+            hero_cta: 'Open Dexapp',
             scroll_hint: 'Scroll down',
-            sport_badge: 'Sport & Workouts',
-            sport_title: 'Track your sport',
-            sport_desc: 'Add exercises you need to do today, write your weekly schedule, and never miss a workout!',
-            phone_week_plan: 'Weekly plan',
-            phone_today_workout: 'Today’s workout',
-            water_badge: 'Hydration',
-            water_title: 'Daily water balance control',
-            water_desc: 'Calculate your daily water goal and see how much you still need to drink! Water chart and quick actions included!',
-            phone_water_chart: 'Water chart',
-            phone_water_goal: 'Daily goal',
-            sleep_badge: 'Recovery',
-            sleep_title: 'Good sleep — success!',
-            sleep_desc: 'Log how much you slept every day and track your weekly sleep debt!',
-            phone_sleep_report: 'Weekly report',
-            phone_sleep_tracker: 'Sleep tracker',
-            download_heading: 'Start using the app and notice changes in just 7 days!',
+
+            cal_badge: 'Calendar & Focus',
+            cal_title: 'Day timeline, focus timer, and plan vs actual',
+            cal_desc: 'Plan daily blocks and tasks, run a focus timer for work, study, sport, or personal tasks, and review your weekly time breakdown with plan vs actual.',
+            cal_item_1: 'Schedule blocks with start time and duration in minutes',
+            cal_item_2: 'Focus chronometer with categories and session log',
+            cal_item_3: 'Weekly hours chart and plan vs actual comparison',
+            phone_cal_report: 'Weekly Time · Plan vs Actual',
+            phone_cal_timer: 'Timeline & Focus Sessions',
+
+            gym_badge: 'Health · Gym & Body',
+            gym_title: 'Splits, PR records, rest timer, and body tracking',
+            gym_desc: 'Log active workouts with sets, reps, weight, RPE (1–10), and form notes. Use split templates, a rest timer (60s / 90s), volume chart, PRs, and body measurements.',
+            gym_item_1: 'Workout streak, weekly volume, and gym minutes',
+            gym_item_2: 'Exercise library, split templates, and progress chart',
+            gym_item_3: 'Measurements (weight, chest, waist, hips) & Before / Progress / After stages',
+            phone_health_split: 'PPL / Full Body / Upper-Lower',
+            phone_health_gym: 'Workout · PR · RPE',
+
+            ws_badge: 'Hydration & Sleep',
+            ws_title: 'Water target, sleep debt, and bedtime cycle calculator',
+            ws_desc: 'Calculate your daily water target by weight, activity, and climate, log intake via +100 / +250 / +500 ml buttons, and track average sleep, sleep debt, regularity, quality (1–5), deep sleep %, and factors.',
+            ws_item_1: 'Water: daily progress, 7-day chart, and intake log',
+            ws_item_2: 'Sleep: target by age, activity & stress + bedtime calculator',
+            ws_item_3: 'Bedtime & wake tracking, sleep stages, and influencing factors',
+            phone_sleep_metrics: 'Sleep Debt & Stages',
+            phone_water_quick: '+100 / +250 / +500 ml',
+
+            fin_ai_badge: 'Finances, Analytics & DEX AI',
+            fin_ai_title: 'Budget, habit correlations, retrospectives, and AI coach',
+            fin_ai_desc: 'Track monthly balance (Income − Expense), budget ring, accounts, transfers, savings goals, and recurring bills. Explore Sleep ↔ Sport ↔ Spending correlations, weekly retrospectives, Year in Numbers, and DEX AI.',
+            fin_ai_1: 'Multi-currency (RUB / USD / EUR), transaction filters & search',
+            fin_ai_2: 'Day, week & month analytics + generated retrospective questions',
+            fin_ai_3: 'DEX AI chat & gentle non-spam nudges + light/dark theme',
+            phone_analytics_corr: 'Correlations & DEX AI',
+            phone_fin_overview: 'Balance, Accounts & Goals',
+
+            download_heading: 'Start using Dexapp 2.0 and notice changes in just 7 days!',
+            tab_web: 'Web / PWA',
             tab_android: 'Android',
             tab_ios: 'iOS',
             tab_windows: 'Windows',
             tab_macos: 'MacOS',
-            download_unavailable: 'The app is not available yet',
-            download_btn: 'Go to website',
+            download_web_ready: 'Live on GitHub Pages — open in your browser or install to your home screen.',
+            download_mobile_pwa: 'Open the Dexapp web app on your phone and add it to your home screen as a PWA.',
+            download_desktop_pwa: 'Open the Dexapp web app in your desktop browser for instant access.',
+            download_btn: 'Open Dexapp',
+
             support_heading: 'Found a bug or have a question? Write to us!',
             support_placeholder: 'Describe your issue...',
             support_submit: 'Send',
@@ -106,13 +163,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const platformMeta = {
+        web: { badge: 'Web / PWA', statusKey: 'download_web_ready' },
+        android: { badge: 'Android (PWA)', statusKey: 'download_mobile_pwa' },
+        ios: { badge: 'iOS (PWA)', statusKey: 'download_mobile_pwa' },
+        windows: { badge: 'Windows', statusKey: 'download_desktop_pwa' },
+        macos: { badge: 'MacOS', statusKey: 'download_desktop_pwa' }
+    };
+
+    function updatePlatformCard() {
+        const dict = translations[currentLang];
+        const meta = platformMeta[currentPlatform] || platformMeta.web;
+        document.getElementById('platformBadge').textContent = meta.badge;
+        document.getElementById('platformStatusText').textContent = dict[meta.statusKey];
+    }
+
     function applyLanguage(lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
         const dict = translations[lang];
         document.title = dict.page_title;
 
-        // Подсвечиваем текущий активный язык
         langRuBtn.classList.toggle('active', lang === 'ru');
         langEnBtn.classList.toggle('active', lang === 'en');
 
@@ -129,6 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.placeholder = dict[key];
             }
         });
+
+        updatePlatformCard();
     }
 
     langRuBtn.addEventListener('click', () => applyLanguage('ru'));
@@ -240,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(renderCurtain);
 
-    // Колесико мыши
+    // Колёсико мыши
     window.addEventListener('wheel', (e) => {
         if (!isUnlocked) {
             e.preventDefault();
@@ -279,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     // Навигация из шапки и мобильного меню
-    document.querySelectorAll('.navbar a').forEach(link => {
+    document.querySelectorAll('.navbar a[data-target]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             closeDrawer();
@@ -314,27 +387,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Переключатели платформ
     const tabButtons = document.querySelectorAll('.tab-btn');
-    const platformBadge = document.getElementById('platformBadge');
     const downloadCard = document.querySelector('.download-card');
-
-    const platformNames = {
-        android: 'Android',
-        ios: 'iOS',
-        windows: 'Windows',
-        macos: 'MacOS'
-    };
 
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             tabButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            const key = btn.dataset.platform;
+            currentPlatform = btn.dataset.platform;
             downloadCard.style.opacity = '0.55';
             downloadCard.style.transform = 'scale(0.98)';
 
             setTimeout(() => {
-                platformBadge.textContent = platformNames[key] || btn.textContent;
+                updatePlatformCard();
                 downloadCard.style.opacity = '1';
                 downloadCard.style.transform = 'scale(1)';
             }, 140);
